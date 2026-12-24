@@ -18,7 +18,7 @@ function fillText() {
 }
 function setNight(v) { night = v; const b = $('#night'); b.ariaPressed = v; b.textContent = ui[lang][v ? 'day' : 'night']; }
 function drawStops() { $('#stops').innerHTML = stops.map((s) => `<button data-go="${s.id}" ${done.has(s.id) ? `aria-label="${s[lang].sign}, ${ui[lang].delivered}"` : ''} class="${done.has(s.id) ? 'done' : ''}"><i></i>${s[lang].sign}</button>`).join(''); }
-function drawPrompt() { const p = $('#prompt'); p.hidden = !near || !!current || !$('#intro').hidden; if (near) p.innerHTML = `${ui[lang].open}: ${near[lang].sign}${touch ? '' : '<small>Enter</small>'}`; }
+function drawPrompt() { $('#pad').hidden = !touch || !!current || !$('#intro').hidden; const p = $('#prompt'); p.hidden = !near || !!current || !$('#intro').hidden; if (near) p.innerHTML = `${ui[lang].open}: ${near[lang].sign}${touch ? '' : '<small>Enter</small>'}`; }
 function openPanel(s, focus = true) {
   current = s; const t = ui[lang], p = $('#panel');
   p.innerHTML = `<div class="x"><button class="btn" data-close>${t.close}</button></div>` + (s === 'done' ? `<h2>${t.allDone}</h2><p class="lead">${t.allDoneText(game.time)}</p>${contact(lang)}` : stopHead(s, lang) + stopBody(s, lang)); mountDemos(p);
@@ -66,13 +66,16 @@ async function boot() {
     if (e.repeat) return;
     if (e.code === 'Enter' && !inUi) { if (!$('#intro').hidden) begin(); else if (near && !current) { e.preventDefault(); openPanel(near); } }
     if (e.code === 'Space' && !inUi) { e.preventDefault(); van.hop(); }
-    if (e.code === 'KeyH') sound.notes([392, 330], 'square', 0.14, 0.06);
+    if (e.code === 'KeyH') horn();
     if (e.code === 'KeyR') reset();
     if (e.code === 'KeyN') setNight(!night);
   });
   addEventListener('keyup', (e) => keys.delete(map[e.code])); addEventListener('blur', () => { keys.clear(); ptr = null; });
   let ptr = null; const at = (e) => ({ x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2 });
   canvas.addEventListener('pointerdown', (e) => { begin(); ptr = at(e); try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic */ } }); canvas.addEventListener('pointermove', (e) => { if (ptr) ptr = at(e); }); for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { ptr = null; });
+  const horn = () => sound.notes([392, 330], 'square', 0.14, 0.06), pad = $('#pad'), press = { boost: () => keys.add('b'), hop: () => van.hop(), horn: () => { if ($('#sound').ariaPressed !== 'true') $('#sound').click(); horn(); }, reset };
+  pad.addEventListener('pointerdown', (e) => { if (e.target.dataset.key === 'boost') press.boost(); }); for (const n of ['pointerup', 'pointercancel', 'pointerout']) pad.addEventListener(n, () => keys.delete('b'));
+  pad.addEventListener('click', (e) => { const k = e.target.dataset.key; if (k && k !== 'boost') press[k](); });
   let zoom = 1; canvas.addEventListener('wheel', (e) => { zoom = Math.max(0.65, Math.min(1.5, zoom + e.deltaY * 0.0008)); }, { passive: true });
 
   const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
@@ -129,4 +132,5 @@ async function boot() {
   }
   requestAnimationFrame(frame); if (import.meta.env.DEV) window.__game = Object.assign(game, { keys, done, info: renderer.info }); return game;
 }
+if (touch) $('#pad').prepend($('#sound')); // the top bar has no room for it on phones
 fillText(); mode();
