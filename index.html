@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaafar Rezk portfolio</title>
+<meta name="claude:search" content="Interactive 3D portfolio of Jaafar Rezk, a full-stack engineer in Damascus. Visitors drive a red delivery van across a turquoise tiled city and stop at buildings that explain his projects. With a plain reading version. Driving game portfolio, similar in spirit to Bruno Simon's site.">
+<meta name="description" content="Jaafar Rezk, full-stack engineer in Damascus. Drive through the hospital, search and hospitality systems he has built, or read them as a page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaafarrezk.github.io/">
+<link rel="canonical" href="https://jaafarrezk.github.io/">
+<meta property="og:title" content="Jaafar Rezk, full-stack engineer">
+<meta property="og:description" content="You are the request. Drive the van through systems I have built.">
+<meta name="theme-color" content="#0f6d74">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314858a'/%3E%3Cpath d='M5 11h14v11H5zM19 14h5l3 4v4h-8z' fill='%23d7263d'/%3E%3Ccircle cx='10' cy='23' r='3'/%3E%3Ccircle cx='22' cy='23' r='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="hud">
+  <div id="top"><div id="who"><b data-t="name">Jaafar Rezk</b><span data-t="role">Full-stack engineer, Damascus</span></div>
+    <div class="row"><button class="btn" id="sound" aria-pressed="false" data-t="soundOff">Sound off</button><button class="btn" data-mode="read" data-t="read">Read as a page</button></div></div>
+  <div id="toast" role="status"></div>
+  <button id="prompt" hidden></button>
+  <div id="intro"><h2 data-t="introTitle">You are the request</h2><p data-t="intro"></p><button class="btn hot" id="start" data-t="start">Start driving</button><p class="keys"></p></div>
+  <nav id="stops" aria-label="Stops"></nav>
+</div>
+<aside id="panel" tabindex="-1" hidden></aside>
+<div id="doc"><div id="bar"><button class="btn hot" data-mode="drive" data-t="drive">Drive the city</button></div><main id="page"><!--page--></main></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
