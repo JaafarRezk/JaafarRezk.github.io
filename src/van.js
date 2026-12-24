@@ -18,9 +18,11 @@ export function buildVan(scene, world, mat, material) {
   const as = new THREE.Shape([[0, 1.2], [0.95, 0], [0.35, 0], [0.35, -0.9], [-0.35, -0.9], [-0.35, 0], [-0.95, 0]].map((p) => new THREE.Vector2(...p)));
   const ag = new THREE.ExtrudeGeometry(as, { depth: 0.25, bevelEnabled: false }); ag.rotateX(Math.PI / 2); const arrow = new THREE.Mesh(ag, mat(COL.white)); scene.add(arrow);
 
+  const lamp = new THREE.SpotLight('#ffe9b0', 0, 34, 0.55, 0.6, 1.1); lamp.position.set(0, 0.3, 1.9); lamp.target.position.set(0, -1.2, 12); root.add(lamp, lamp.target);
+
   let yaw = Math.PI, steer = 0, lean = 0, pitch = 0, last = 0;
   const van = {
-    body, root, parcels, arrow, speed: 0, get yaw() { return yaw; },
+    body, root, lamp, parcels, arrow, speed: 0, get yaw() { return yaw; },
     place(x, z, a = Math.PI) { body.position.set(x, 1.3, z); body.velocity.setZero(); body.angularVelocity.setZero(); body.quaternion.setFromEuler(0, (yaw = a), 0); },
     // input: {throttle -1..1, steer -1..1, boost}
     step(inp, dt) {

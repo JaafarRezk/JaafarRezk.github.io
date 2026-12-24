@@ -4,7 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import glyphs from './letters.json';
 import { stops, ui } from './content.js';
 
-export const COL = { tile: '#17898d', line: '#2b9c9d', stone: '#f8ead2', stone2: '#ead3ad', basalt: '#24424a', rose: '#e58c6d', red: '#d7263d', leaf: '#2f7d4f', leaf2: '#1f6242', white: '#ffffff', water: '#8fe3e0', wood: '#a4603a', apricot: '#ffb877', sky: '#f6b78c', cobalt: '#1c4fa0' };
+export const COL = { tile: '#17898d', line: '#2b9c9d', stone: '#f8ead2', stone2: '#ead3ad', basalt: '#24424a', rose: '#e58c6d', red: '#d7263d', leaf: '#2f7d4f', leaf2: '#1f6242', white: '#ffffff', water: '#8fe3e0', wood: '#a4603a', apricot: '#ffb877', sky: '#f6b78c', cobalt: '#1c4fa0', window: '#25434b', name: '#fffffe' };
 const DISP = 'Lalezar, Impact, sans-serif';
 
 export function buildWorld(scene, world) {
@@ -76,7 +76,7 @@ export function buildWorld(scene, world) {
   function house(x, z, w, d, h, { stripe = COL.rose, base = COL.stone, dome, n = Math.floor(w / 2.4), door = true } = {}) {
     const step = 0.8; for (let y = 0, i = 0; y < h - 0.01; y += step, i++) box(i % 3 === 1 ? stripe : base, x, y + step / 2, z, w, step, d);
     const top = Math.ceil(h / step - 0.01) * step; box(COL.basalt, x, top + 0.15, z, w + 0.5, 0.3, d + 0.5);
-    for (let i = 0; i < n; i++) { const wx = x + (i - (n - 1) / 2) * (w / n), mid = door && i === (n - 1) / 2; if (mid) continue; for (let y = 1.2; y < h - 1.8; y += 2.8) { put(arch(1.25, 1.9), COL.white, wx, y - 0.1, z + d / 2 + 0.03); put(arch(0.95, 1.65), COL.basalt, wx, y, z + d / 2 + 0.06); } }
+    for (let i = 0; i < n; i++) { const wx = x + (i - (n - 1) / 2) * (w / n), mid = door && i === (n - 1) / 2; if (mid) continue; for (let y = 1.2; y < h - 1.8; y += 2.8) { put(arch(1.25, 1.9), COL.white, wx, y - 0.1, z + d / 2 + 0.03); put(arch(0.95, 1.65), COL.window, wx, y, z + d / 2 + 0.06); } }
     if (door) { put(arch(2.2, 3.1), COL.white, x, 0, z + d / 2 + 0.05); put(arch(1.7, 2.8), COL.cobalt, x, 0, z + d / 2 + 0.08); }
     if (dome) { cyl(COL.stone, x, top + 0.6, z, dome, dome, 0.8, 16); put(new THREE.SphereGeometry(dome, 18, 8, 0, 7, 0, Math.PI / 2), COL.cobalt, x, top + 1, z); cyl(COL.apricot, x, top + dome + 1.4, z, 0.05, 0.12, 0.9, 6); }
     solid(x, z, w, d, h); return top;
@@ -103,9 +103,10 @@ export function buildWorld(scene, world) {
   sign((l) => S.cache[l].sign, 9, 1.7, { x: 0, y: 0.07, z: -14.6, rx: -Math.PI / 2, fg: COL.basalt });
 
   // queue yard with a moving belt
+  const belt = { at: 0, speed: 2.2 };
   t = house(38, -24, 12, 6, 5.6, { stripe: COL.apricot, n: 3 }); board(S.queue, 38, t + 1.4, -20.8, 9);
   box(COL.basalt, 48.5, 0.6, -14, 2.2, 1.2, 18); solid(48.5, -14, 2.2, 18, 1.2);
-  for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1, 1.2), mat(i % 2 ? COL.apricot : COL.wood)); m.castShadow = true; scene.add(m); anim.push((T) => m.position.set(48.5, 1.7, -23 + ((T * 2.2 + i * 3) % 18))); }
+  for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1, 1.2), mat(i % 2 ? COL.apricot : COL.wood)); m.castShadow = true; scene.add(m); anim.push((T) => m.position.set(48.5, 1.7, -23 + ((belt.at + i * 3) % 18))); }
   const crate = (x, y, z) => prop([[new THREE.BoxGeometry(1.2, 1.2, 1.2), COL.wood], [new THREE.BoxGeometry(1.26, 0.22, 1.26), COL.apricot]], new C.Box(new C.Vec3(0.6, 0.6, 0.6)), 1, x, y, z);
   for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - r; i++) crate(41 + i * 1.3 + r * 0.65, 0.61 + r * 1.21, -16);
 
@@ -148,7 +149,7 @@ export function buildWorld(scene, world) {
     const shape = new THREE.Shape(all[0].getPoints(6)); shape.holes = all.slice(1).map((p) => new THREE.Path(p.getPoints(6)));
     const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.2, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.012, bevelSegments: 1 }); geo.scale(5.4, 5.4, 5.4); geo.computeBoundingBox(); geo.center();
     const s = new THREE.Vector3(); geo.boundingBox.getSize(s); const w = s.x, h = s.y;
-    prop([[geo, COL.white]], new C.Box(new C.Vec3(w / 2, h / 2, s.z / 2)), 2.5, at - x / 2 + w / 2, h / 2 + 0.01, -1);
+    prop([[geo, COL.name]], new C.Box(new C.Vec3(w / 2, h / 2, s.z / 2)), 2.5, at - x / 2 + w / 2, h / 2 + 0.01, -1);
   }
   sign('Full-stack engineer', 18, 2.6, { x: 0, y: 0.03, z: 2.3, rx: -Math.PI / 2, fg: '#bdeceb', size: 0.85 });
 
@@ -168,6 +169,11 @@ export function buildWorld(scene, world) {
 
   for (const [c, list] of Object.entries(buckets)) { const m = new THREE.Mesh(mergeGeometries(list), mat(c)); m.castShadow = true; m.receiveShadow = true; scene.add(m); }
 
+  // requests on the road: out on the right, back on the left, turning round at the layer that answers
+  const packets = [], pg = new THREE.BoxGeometry(0.75, 0.75, 0.75), pm = [COL.apricot, COL.red, COL.cobalt].map((c) => new THREE.MeshLambertMaterial({ color: c, emissive: c, emissiveIntensity: 0.35 }));
+  const send = (level, big) => { const m = new THREE.Mesh(pg, pm[level]); m.castShadow = true; if (big) m.scale.setScalar(1.8); scene.add(m); packets.push({ m, level, d: 0, len: [6, 16, 38][level], speed: big ? 20 : 9 }); };
+  const move = (dt) => { for (const p of packets.slice()) { p.d += p.speed * dt; const back = p.d > p.len, k = back ? p.len * 2 - p.d : p.d; if (back && !p.lit) { p.lit = 1; gates[p.level].lit = 0.7; } if (k < 0) { scene.remove(p.m); packets.splice(packets.indexOf(p), 1); } else { p.m.position.set(back ? -1.9 : 1.9, 1 + Math.sin(p.d) * 0.15, -15 - k); p.m.rotation.y = p.d * 0.4; } } };
+
   // delivery pads
   const pads = Object.fromEntries(stops.map((s) => {
     const [px, pz] = s.pad, ring = new THREE.Mesh(new THREE.RingGeometry(2.7, 3.1, 40), new THREE.MeshBasicMaterial({ color: COL.red })); ring.rotation.x = -Math.PI / 2; ring.position.set(px, 0.08, pz); scene.add(ring);
@@ -175,5 +181,5 @@ export function buildWorld(scene, world) {
     return [s.id, { ring, pin }];
   }));
 
-  return { vanMat, dynamic, gates, pads, pins, mat, draw: (l) => signs.forEach((f) => f(l)), tick(T, dt) { spin.forEach((m) => { m.rotation.y = T * 0.5; m.position.y = 4 + Math.sin(T * 1.5) * 0.3; }); anim.forEach((f) => f(T)); for (const o of dynamic) if (!o.seen || o.b.sleepState !== 2) { o.group.position.copy(o.b.position); o.group.quaternion.copy(o.b.quaternion); o.seen = 1; } for (const k of gates) { k.lit = Math.max(0, k.lit - dt); k.m.material.opacity = 0.22 + k.lit * 0.5; } } };
+  return { send, belt, vanMat, dynamic, gates, pads, pins, mat, draw: (l) => signs.forEach((f) => f(l)), tick(T, dt) { belt.at += belt.speed * dt; move(dt); spin.forEach((m) => { m.rotation.y = T * 0.5; m.position.y = 4 + Math.sin(T * 1.5) * 0.3; }); anim.forEach((f) => f(T)); for (const o of dynamic) if (!o.seen || o.b.sleepState !== 2) { o.group.position.copy(o.b.position); o.group.quaternion.copy(o.b.quaternion); o.seen = 1; } for (const k of gates) { k.lit = Math.max(0, k.lit - dt); k.m.material.opacity = 0.22 + k.lit * 0.5; } } };
 }

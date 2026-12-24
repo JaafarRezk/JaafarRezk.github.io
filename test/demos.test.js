@@ -1,0 +1,6 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Search, Ledger, RULES, split } from '../src/demos.js';
+test('cache answers from the nearest layer', () => { const s = new Search(); assert.deepEqual(['a', 'a', 'b', 'c', 'd', 'a'].map((q) => s.find(q)), [2, 0, 2, 2, 2, 1]); s.restart(); assert.equal(s.find('d'), 1); assert.equal(s.ai, 4); });
+test('reading an entry keeps it in memory', () => { const s = new Search(); ['a', 'b', 'c', 'a', 'd'].forEach((q) => s.find(q)); assert.equal(s.find('a'), 0); assert.equal(s.find('b'), 1); });
+test('ledger always balances, numbers have no gaps, entries are immutable', () => { const l = new Ledger(); Object.keys(RULES).forEach((k) => l.post(k)); assert.ok(l.reverse('JV-0002')); assert.equal(l.reverse('JV-0002'), null); assert.equal(l.reverse('JV-0005'), null); assert.equal(Object.values(l.balances()).reduce((a, b) => a + b, 0), 0); assert.deepEqual(l.entries.map((e) => e.no), [1, 2, 3, 4, 5].map((n) => `JV-000${n}`)); assert.throws(() => { l.entries[0].amount = 1; }, TypeError); });
+test('split never loses a cent', () => { for (let c = 0; c < 3000; c += 7) for (let n = 2; n < 8; n++) { const s = split(c, n); assert.equal(s.reduce((a, b) => a + b, 0), c); assert.ok(Math.max(...s) - Math.min(...s) <= 1); } });
