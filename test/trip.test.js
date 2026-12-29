@@ -1,0 +1,14 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Trip, ghostAt, clock } from '../src/trip.js';
+import { legs } from '../src/map.js';
+import { stamp } from '../src/stamps.js';
+import { stops } from '../src/content.js';
+import { Search } from '../src/demos.js';
+const run = (seconds, speed = 10) => { const t = new Trip(); for (let i = 0; i < seconds * 60; i++) t.tick(1 / 60, t.time * speed, 0, 0); return t; };
+test('a trip samples ten times a second and its legs add up to the total', () => { const t = run(3); assert.ok(Math.abs(t.path.length - 30) <= 1); t.deliver('a'); for (let i = 0; i < 60; i++) t.tick(1 / 60, 30, 0, 0); t.deliver('b'); assert.equal(t.spans[1].from, t.spans[0].to); assert.equal(t.spans.at(-1).to, t.time); });
+test('only a full run without stop buttons can be a record', () => { const slow = run(5), fast = run(3); assert.ok(slow.beats(null)); assert.ok(fast.beats(slow)); assert.ok(!slow.beats(fast)); fast.assisted = true; assert.ok(!fast.beats(slow)); assert.ok(!run(601).beats(null)); });
+test('the ghost moves smoothly, turns the short way, and does not slide across a jump', () => { assert.deepEqual(ghostAt([[0, 0, 0], [1, 2, 0]], 0.05), [0.5, 1, 0]); const [, , yaw] = ghostAt([[0, 0, 3.1], [0, 0, -3.1]], 0.05); assert.ok(Math.abs(Math.abs(yaw) - Math.PI) < 0.01); assert.deepEqual(ghostAt([[0, 0, 0], [40, 0, 0]], 0.05), [0, 0, 0]); assert.deepEqual(ghostAt([[0, 0, 0], [1, 0, 0]], 99), [1, 0, 0]); assert.equal(ghostAt([], 1), null); });
+test('the map breaks the route where the van was moved', () => { assert.deepEqual(legs([[0, 0], [1, 0], [30, 0], [31, 0]]).map((l) => l.length), [2, 2]); });
+test('the clock never shows sixty seconds', () => { assert.equal(clock(59.7), '1:00'); assert.equal(clock(125), '2:05'); });
+test('every stop has a stamp with its name and value', () => { for (const s of stops) { const svg = stamp(s.id); assert.ok(svg.includes(s.en.sign) && svg.includes(s.value) && !/undefined|NaN/.test(svg), s.id); } });
+test('search survives without Redis, and Redis keeps what it knew', () => { const s = new Search(); ['a', 'b', 'c', 'd'].forEach((q) => s.find(q)); s.down = true; assert.equal(s.find('d'), 0); assert.equal(s.find('a'), 2); assert.equal(s.find('e'), 2); s.down = false; s.restart(); assert.equal(s.find('b'), 1); assert.equal(s.find('e'), 2); });

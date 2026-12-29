@@ -5,12 +5,12 @@ export class LRU {
   set(k, v) { this.map.delete(k); this.map.set(k, v); if (this.map.size > this.size) this.map.delete(this.map.keys().next().value); }
 }
 export class Search { // memory, then Redis, then the AI service
-  constructor() { this.memory = new LRU(3); this.redis = new Map(); this.total = 0; this.ai = 0; }
+  constructor() { this.memory = new LRU(3); this.redis = new Map(); this.total = 0; this.ai = 0; this.down = false; }
   find(q) {
     this.total++;
     if (this.memory.get(q)) return 0;
-    if (this.redis.has(q)) { this.memory.set(q, true); return 1; }
-    this.ai++; this.redis.set(q, true); this.memory.set(q, true); return 2;
+    if (!this.down && this.redis.has(q)) { this.memory.set(q, true); return 1; }
+    this.ai++; if (!this.down) this.redis.set(q, true); this.memory.set(q, true); return 2;
   }
   restart() { this.memory = new LRU(3); }
 }
@@ -38,13 +38,13 @@ const demos = {
   cache(el) {
     const s = new Search(), terms = ['Cardiologist', 'Dentist', 'Neurologist', 'Paediatrician', 'Surgeon']; let last = null, note = 'Search for a doctor, then search for the same one again.';
     const draw = () => {
-      const rows = [['Memory (LRU)', [...s.memory.map.keys()].reverse().join(', '), 'holds the last 3'], ['Redis', [...s.redis.keys()].join(', '), 'survives a restart'], ['AI service', `${s.ai} ${s.ai === 1 ? 'call' : 'calls'} so far`, '']];
+      const rows = [['Memory (LRU)', [...s.memory.map.keys()].reverse().join(', '), 'holds the last 3'], ['Redis', s.down ? 'unplugged' : [...s.redis.keys()].join(', '), s.down ? '' : 'survives a restart'], ['AI service', `${s.ai} ${s.ai === 1 ? 'call' : 'calls'} so far`, '']];
       el.innerHTML = `<div class="row">${terms.map((t) => btn(t, t)).join('')}</div>
-      <ol class="hops">${rows.map(([n, v, h], i) => `<li class="${last === null ? '' : i < last ? 'miss' : i === last ? 'hit' : ''}"><b>${n}</b><em>${last === null ? '' : i < last ? 'miss' : i === last ? 'answered here' : 'not asked'}</em><span>${v || 'empty'}${h ? ` <small>(${h})</small>` : ''}</span></li>`).join('')}</ol>
-      <p role="status">${note}</p>${btn('restart', 'Restart the server')}`;
+      <ol class="hops">${rows.map(([n, v, h], i) => `<li class="${last === null ? '' : i < last ? 'miss' : i === last ? 'hit' : ''}"><b>${n}</b><em>${last === null ? '' : i === 1 && s.down && last === 2 ? 'offline' : i < last ? 'miss' : i === last ? 'answered here' : 'not asked'}</em><span>${v || 'empty'}${h ? ` <small>(${h})</small>` : ''}</span></li>`).join('')}</ol>
+      <p role="status">${note}</p><div class="row">${btn('restart', 'Restart the server')}${btn('redis', s.down ? 'Plug Redis back in' : 'Unplug Redis')}</div>`;
     };
-    draw(); return (a) => {
-      if (a === 'restart') { s.restart(); last = null; note = 'Memory is empty, but Redis still remembers. Search again to see it.'; } else { last = s.find(a); note = `${s.total - s.ai} of ${s.total} answered without calling the AI.`; emit('trace', last); } draw();
+    draw(); emit('redis', false); return (a) => {
+      if (a === 'restart') { s.restart(); last = null; note = s.down ? 'Memory is empty and Redis is unplugged, so every search is new again.' : 'Memory is empty, but Redis still remembers. Search again to see it.'; } else if (a === 'redis') { s.down = !s.down; last = null; emit('redis', s.down); note = s.down ? 'Redis is gone. Searches still work, but whatever memory has forgotten now costs an AI call.' : 'Redis is back, with everything it knew before.'; } else { last = s.find(a); note = `${s.total - s.ai} of ${s.total} answered without calling the AI.`; emit('trace', last); } draw();
     };
   },
   hospital(el) {

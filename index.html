@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jaafar Rezk portfolio</title>
-<meta name="claude:search" content="Interactive 3D portfolio of Jaafar Rezk, a full-stack engineer in Damascus. Visitors drive a red delivery van across a turquoise tiled city, by day or night, and try small working models of his systems: a ledger, a cache, a job queue and a bill splitter. With a plain reading version. Driving game portfolio, similar in spirit to Bruno Simon's site.">
+<meta name="claude:search" content="Interactive 3D portfolio of Jaafar Rezk, a full-stack engineer in Damascus. Visitors drive a yellow delivery van across a rose pink tiled city by day, sunset or night, collect an illustrated stamp for each project, try small working models of his systems, and leave with a postcard of their route. With a plain reading version. Driving game portfolio, similar in spirit to Bruno Simon's site.">
 <meta name="description" content="Jaafar Rezk, full-stack engineer in Damascus. Drive through the hospital, search and hospitality systems he has built, or read them as a page.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaafarrezk.github.io/">
@@ -15,23 +15,25 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jaafar Rezk","jobTitle":"Full-stack engineer","url":"https://jaafarrezk.github.io/","address":{"@type":"PostalAddress","addressLocality":"Damascus","addressCountry":"SY"},"alumniOf":"Damascus University","sameAs":["https://github.com/JaafarRezk","https://www.linkedin.com/in/jaafar-rezk-software-engineer-full-stack-developer"]}</script>
-<meta name="theme-color" content="#0f6d74">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314858a'/%3E%3Cpath d='M5 11h14v11H5zM19 14h5l3 4v4h-8z' fill='%23d7263d'/%3E%3Ccircle cx='10' cy='23' r='3'/%3E%3Ccircle cx='22' cy='23' r='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f29fb2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f29fb2'/%3E%3Cpath d='M5 11h14v11H5zM19 14h5l3 4v4h-8z' fill='%23ffc81f'/%3E%3Ccircle cx='10' cy='23' r='3' fill='%231a1f66'/%3E%3Ccircle cx='22' cy='23' r='3' fill='%231a1f66'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="hud">
   <div id="top"><div id="who"><b data-t="name">Jaafar Rezk</b><span data-t="role">Full-stack engineer, Damascus</span></div>
-    <div class="row"><button class="btn" id="night" aria-pressed="false">Night</button><button class="btn" id="sound" aria-pressed="false" data-t="soundOff">Sound off</button><button class="btn" data-mode="read" data-t="read">Read as a page</button></div></div>
+    <div class="row"><button class="btn" id="light">Daylight</button><button class="btn" id="sound" aria-pressed="false" data-t="soundOff">Sound off</button><button class="btn" data-mode="read" data-t="read">Read as a page</button></div></div>
   <div id="toast" role="status"></div>
+  <div id="race" hidden></div>
   <button id="prompt" hidden></button>
-  <div id="intro"><h2 data-t="introTitle">You are the request</h2><p data-t="intro"></p><button class="btn hot" id="start" data-t="start">Start driving</button><p class="keys"></p></div>
+  <div id="intro"></div>
   <div id="pad" hidden><button class="btn" data-key="reset" data-t="reset">Reset</button><button class="btn" data-key="horn" data-t="horn">Horn</button><button class="btn" data-key="hop" data-t="hop">Hop</button><button class="btn hot" data-key="boost" data-t="boost">Boost</button></div>
   <nav id="stops" aria-label="Stops"></nav>
+  <canvas id="map" aria-hidden="true"></canvas>
 </div>
 <aside id="panel" tabindex="-1" hidden></aside>
-<div id="doc"><div id="bar"><button class="btn hot" data-mode="drive" data-t="drive">Drive the city</button></div><main id="page"><!--page--></main></div>
+<div id="doc"><div id="bar"><nav id="links" aria-label="On this page"></nav><button class="btn" data-mode="drive" data-t="drive">Drive the city</button></div><main id="page"><!--page--></main></div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
