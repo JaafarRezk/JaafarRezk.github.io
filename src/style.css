@@ -1,7 +1,7 @@
 @import '@fontsource/rakkas/latin-400.css';
 @import '@fontsource-variable/alexandria/wght.css';
 /* colours match palette.js */
-:root{color-scheme:light;--rose:#f29fb2;--petal:#f8c3ce;--ink:#1a1f66;--cobalt:#2a3fc4;--sun:#ffc81f;--crimson:#d0214a;--sky:#bfe6f2;--paper:#fffaf6;--disp:Rakkas,Georgia,serif;--body:'Alexandria Variable',system-ui,sans-serif;--air:repeating-linear-gradient(-58deg,var(--crimson) 0 14px,#fff 14px 28px,var(--cobalt) 28px 42px,#fff 42px 56px)}
+:root{color-scheme:light;--rose:#f29fb2;--petal:#f8c3ce;--ink:#1a1f66;--cobalt:#2a3fc4;--sun:#ffc81f;--crimson:#d0214a;--orange:#ff8a3c;--sky:#bfe6f2;--paper:#fffaf6;--disp:Rakkas,Georgia,serif;--body:'Alexandria Variable',system-ui,sans-serif;--air:repeating-linear-gradient(-58deg,var(--crimson) 0 14px,#fff 14px 28px,var(--cobalt) 28px 42px,#fff 42px 56px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
@@ -21,6 +21,9 @@ p{margin:0}a{color:inherit}
 .c-cache{--bg:var(--cobalt);--fg:#fff;--mark:var(--sun);--was:#8d9bf0}
 .c-queue{--bg:var(--sun);--fg:var(--ink);--mark:#b3123a;--was:#fff}
 .c-ember{--bg:var(--crimson);--fg:#fff;--mark:var(--sun);--was:var(--rose)}
+.c-gym{--bg:var(--ink);--fg:#fff;--mark:var(--sun);--was:#8d9bf0}
+.c-law{--bg:var(--petal);--fg:var(--ink);--mark:#a30d33;--was:#fff}
+.c-lms{--bg:var(--orange);--fg:var(--ink);--mark:var(--ink);--was:#fff}
 .c-souq{--bg:var(--sky);--fg:var(--ink);--mark:#b3123a;--was:#fff}
 .c-road,.c-done{--bg:var(--rose);--fg:var(--ink);--mark:#a30d33;--was:#fff}
 .c-post{--bg:var(--cobalt);--fg:#fff;--mark:var(--sun);--was:#8d9bf0}
@@ -51,7 +54,7 @@ p{margin:0}a{color:inherit}
 /* stamps you have earned */
 #stops{margin-top:auto;display:flex;max-width:100%;background:var(--ink);border-radius:8px;padding:0 8px}
 #prompt:not([hidden])~#stops,#intro:not([hidden])~#stops{margin-top:30px}
-#stops button{border:0;background:none;color:#fff;cursor:pointer;padding:0 8px 8px;width:98px;display:grid;justify-items:center;gap:6px}
+#stops button{border:0;background:none;color:#fff;cursor:pointer;padding:0 6px 8px;width:92px;display:grid;justify-items:center;gap:6px}
 #stops b{font:500 13px/1.2 var(--body);white-space:nowrap}
 #stops span{position:relative;display:block;width:50px;margin-top:-14px;transition:translate .2s}
 #stops .stamp{filter:grayscale(1) contrast(.7) sepia(1) hue-rotate(196deg) saturate(1.7) brightness(.92)}#stops .done .stamp{filter:none}
@@ -128,7 +131,7 @@ p{margin:0}a{color:inherit}
  #hud{padding:10px}#who span{display:none}#top .btn{padding:8px 11px;font-size:14px}#top .row{justify-content:end;flex-wrap:nowrap}#who{padding:9px 11px}#who b{font-size:21px;white-space:nowrap}
  #panel{inset-block:auto 0;width:100%;height:66%;border-radius:12px 12px 0 0}#panel>header{padding:18px}#panel>header .stamp{width:84px}#panel>header h2{font-size:28px}#panel .in{padding:20px 18px 30px}
  #intro{padding:16px 16px 14px}#intro h2{font-size:33px}#intro .post{width:92px}#intro .post .stamp{width:62px}#intro .post .postmark{width:92px;top:22px;inset-inline-start:-14px}#intro .go{display:block;margin-top:12px}#intro .go .btn{width:100%;justify-content:center;margin-bottom:10px}#intro p{font-size:15px;line-height:1.5}#intro dl{font-size:15px;gap:0 14px}#intro dl div{padding:2px 0}#intro .keys{font-size:13px}
- #stops{padding:0 4px}#stops b{display:none}#stops button{width:48px;padding:0 3px 8px}#stops span{width:42px}#stops .postmark{width:38px;inset-inline-end:-8px}
+ #stops{padding:0 4px}#stops b{display:none}#stops button{width:48px;padding:0 3px 8px}#stops span{width:min(42px,7.2vw)}#stops .postmark{width:38px;inset-inline-end:-8px}
 }
 @media(max-width:480px){#top #sound{display:none}.sheet{grid-template-columns:1fr 1fr}}
 @media(max-height:480px){#pad{grid-template-columns:1fr 1fr;bottom:76px}#pad .hot{grid-column:1/-1;min-height:44px}#prompt{align-self:flex-start}#toast{position:absolute;top:56px}#hud #intro{padding:10px 18px;width:min(720px,100%)}#hud #intro h2{font-size:28px}#hud #intro dl,#hud #intro .keys,#hud #intro .post{display:none}#stops b{display:none}#prompt:not([hidden])~#stops,#intro:not([hidden])~#stops{margin-top:22px}#stops button{padding-bottom:6px}#stops span{width:36px}}

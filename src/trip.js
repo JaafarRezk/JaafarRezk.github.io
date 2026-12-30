@@ -18,7 +18,7 @@ export function ghostAt(path, time) {
   if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 6) return a;
   return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + turn * k];
 }
-const KEY = 'jaafar-rezk-best-run';
+const KEY = 'jaafar-rezk-best-run-10'; // ten stops: a best time from the older, shorter route would never be beaten
 export const best = {
   load() { try { const b = JSON.parse(localStorage.getItem(KEY)); return b?.path?.length && b.time > 0 ? b : null; } catch { return null; } },
   save(t) { try { localStorage.setItem(KEY, JSON.stringify({ time: t.time, path: t.path })); } catch { /* storage is off: the race still works until the page closes */ } },

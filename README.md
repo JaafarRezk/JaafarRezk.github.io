@@ -1,6 +1,6 @@
 # Jaafar Rezk portfolio: Special Delivery
 
-A 3D portfolio, live at https://jaafarrezk.github.io/. Visitors are "the request": they drive a yellow van through systems Jaafar has built. Each delivery earns an illustrated stamp, and the seventh earns a postcard of the route. `#read` opens the same content as a page.
+A 3D portfolio, live at https://jaafarrezk.github.io/. Visitors are "the request": they drive a yellow van through systems Jaafar has built. Each delivery earns an illustrated stamp, and the tenth earns a postcard of the route. `#read` opens the same content as a page.
 
     npm install
     npm run dev       # local

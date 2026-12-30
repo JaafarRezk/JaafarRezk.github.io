@@ -25,6 +25,12 @@ const art = {
   ember: () => R(0, 0, 172, 178, crimson) + C(86, 104, 66, orange) + C(86, 110, 46, sun) + L('M70 78c-12-14 10-20 0-36M90 74c-12-14 12-22 0-40M110 78c-10-12 10-18 1-32', white, 6)
     + D('M44 92h84c0 34-14 58-42 58S44 126 44 92z', white) + D('M96 150c22-5 32-27 32-58h-16c0 30-5 48-16 58z', petal) + D('M126 100c22-4 24 28-6 28l2-8c16 0 14-14 3-12z', white) + D('M44 92h84l-1 9H45z', ink)
     + times(5, (i) => D(`M${54 + i * 14} 112l6 8-6 8-6-8z`, cobalt)) + D('M34 152h104c-6 12-22 15-52 15s-46-3-52-15z', cobalt),
+  gym: () => R(0, 0, 172, 178, ink) + C(86, 104, 62, cobalt) + times(12, (i) => `<g transform="rotate(${i * 30} 86 104)">${R(84, 34, 4, 12, sun)}</g>`)
+    + R(20, 99, 132, 10, white) + [[30, 40, crimson], [46, 60, orange], [116, 60, orange], [132, 40, crimson]].map(([x, h, f]) => R(x, 104 - h, 12, h * 2, f, 'rx="4"') + R(x + 8, 104 - h, 4, h * 2, ink, 'opacity=".22" rx="2"')).join('') + times(4, (i) => R(68 + i * 10, 99, 4, 10, petal)),
+  law: () => R(0, 0, 172, 178, petal) + D('M18 80 86 44l68 36z', crimson) + R(18, 80, 136, 10, ink) + times(4, (i) => R(28 + i * 32, 90, 20, 58, white) + R(41 + i * 32, 90, 7, 58, rose)) + R(18, 148, 136, 10, ink) + R(8, 158, 156, 20, cobalt)
+    + R(83, 58, 6, 78, sun) + R(68, 132, 36, 7, sun) + L('M46 72 126 72', sun, 5) + L('M46 73 32 106M46 73l14 33M126 73l-14 33M126 73l14 33', ink, 1.8) + D('M28 105h36a18 14 0 0 1-36 0zM108 105h36a18 14 0 0 1-36 0z', sun) + C(86, 58, 6, sun),
+  lms: () => R(0, 0, 172, 178, orange) + C(86, 96, 58, sun) + D('M18 92c24-10 48-8 68 6v64c-20-14-44-16-68-6z', white) + D('M154 92c-24-10-48-8-68 6v64c20-14 44-16 68-6z', petal) + L('M86 98v64', ink, 3) + D('M18 156c24-10 48-8 68 6 20-14 44-16 68-6v8c-24-8-48-6-68 8-20-14-44-16-68-8z', cobalt)
+    + times(3, (i) => L(`M30 ${108 + i * 13}c16-4 30-3 44 4`, i === 1 ? crimson : ink, 3)) + `<text x="120" y="142" font-size="46" text-anchor="middle" fill="${ink}" font-family="Rakkas,Georgia,serif">Aa</text>` + D('M86 40l40 16-40 16-40-16z', ink) + D('M62 66v14c14 9 34 9 48 0V66l-24 10z', ink) + L('M122 57v22', crimson, 3) + C(122, 82, 4, crimson),
   souq: () => R(0, 0, 172, 178, sky) + R(18, 60, 8, 118, ink) + R(146, 60, 8, 118, ink) + R(26, 84, 120, 50, ink)
     + times(6, (i) => D(`M${16 + i * 24} 46h22.5l${i < 3 ? 1 : 2} 38a11.6 11.6 0 0 1-23.2 0z`, i % 2 ? white : crimson)) + R(10, 42, 152, 7, ink)
     + [[36, orange], [72, crimson], [108, leaf]].map(([x, f]) => times(6, (i) => { const r = i < 3 ? 0 : i < 5 ? 1 : 2, n = [0, 1, 2, 0, 1, 0][i]; return C(x + n * 11 + r * 5.5, 129 - r * 9.5, 6.4, f) + C(x + n * 11 + r * 5.5 - 2, 127 - r * 9.5, 1.8, white); })).join('')
@@ -39,7 +45,7 @@ const art = {
     + D('M66 100C52 82 34 74 12 74c6 24 24 42 56 46 14 1 20-12-2-20z', petal) + D('M66 100C52 82 34 74 12 74c14 14 30 24 54 26z', white) + C(132, 97, 2.4, ink)
     + '<g transform="rotate(9 146 122)">' + R(126, 106, 42, 28, sun) + L('M126 106l21 16 21-16', ink, 2) + C(147, 123, 5, crimson) + '</g>',
 };
-const lightValue = { ember: 1, post: 1 };
+const lightValue = { ember: 1, post: 1, gym: 1 };
 const edge = (() => { // a real perforated edge: a row of half-round bites on each side
   const r = 4, gap = 12.5 / 2 - r, side = (n, x, y) => times(n, () => `l${gap * x} ${gap * y}a${r} ${r} 0 0 0 ${2 * r * x} ${2 * r * y}l${gap * x} ${gap * y}`);
   return `M0 0${side(16, 1, 0)}${side(20, 0, 1)}${side(16, -1, 0)}${side(20, 0, -1)}z`;

@@ -44,7 +44,7 @@ export function page(lang) {
   const system = (s) => project(s, `<div class="cols"><div>${bars(s[lang])}${ul(s[lang].points)}${stack(s, lang)}</div>${demo(s, lang)}</div>`);
   return `<header><div><p class="nogl" hidden>${t.noGl}</p><h1>${t.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</h1><p class="role">${t.role}</p><p class="sum">${t.summary}</p><div class="row"><a class="btn hot" href="mailto:${links.email}">${t.mailMe}</a>${cv(lang)}<a class="btn" href="${links.github}">GitHub</a></div></div>
   <nav class="sheet" aria-label="Projects">${stops.map((s) => `<a href="#read-${s.id}" aria-label="${s[lang].sign}">${stamp(s.id)}</a>`).join('')}${postmark(t.city, '', true)}</nav></header>
-  ${['hospital', 'cache', 'queue', 'ember'].map((id) => system(by[id])).join('')}
+  ${['hospital', 'cache', 'queue', 'ember', 'gym', 'law', 'lms'].map((id) => system(by[id])).join('')}
   ${project(by.souq, repos(by.souq[lang]) + stack(by.souq, lang))}
   ${project(by.road, jobs(by.road[lang]))}
   <section class="about"><div><h2>${t.skillsTitle}</h2><dl class="skills">${skills.map(([k, v]) => `<div><dt>${k[lang]}</dt><dd dir="ltr">${v}</dd></div>`).join('')}</dl></div><div><h2>${t.eduTitle}</h2>${ul(t.edu)}</div></section>

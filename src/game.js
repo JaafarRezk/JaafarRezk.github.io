@@ -57,7 +57,7 @@ export async function boot(S, ui, { touch, calm, lang }) {
     return i;
   }
 
-  // ---------- one run: seven parcels, one trip recording, and maybe a ghost to race
+  // ---------- one run: ten parcels, one trip recording, and maybe a ghost to race
   let snap = true, bugs = 0, lastZ = 11, rival = null, endTimer = 0; const flying = [], petals = [];
   function reset() { van.place(0, 11); lastZ = 11; for (const o of city.dynamic) { o.b.position.copy(o.home); o.b.quaternion.copy(o.rot); o.b.velocity.setZero(); o.b.angularVelocity.setZero(); o.b.sleep(); o.group.position.copy(o.home); o.group.quaternion.copy(o.rot); } snap = true; }
   const game = {
@@ -69,11 +69,11 @@ export async function boot(S, ui, { touch, calm, lang }) {
     },
   };
   function deliver(s) {
-    if (S.done.has(s.id)) return; const p = van.parcels[6 - S.done.size], { ring, pin } = city.pads[s.id]; game.trip.deliver(s.id); ui.stops(s.id);
+    if (S.done.has(s.id)) return; const p = van.parcels[stops.length - 1 - S.done.size], { ring, pin } = city.pads[s.id]; game.trip.deliver(s.id); ui.stops(s.id);
     const from = p.getWorldPosition(new THREE.Vector3()); p.visible = false; ring.material.color.set(COL.van); pin.visible = false; life.land(s.id, ...s.pad);
     if (!calm) { const m = new THREE.Mesh(p.geometry, p.material); m.castShadow = true; scene.add(m); flying.push({ m, from, to: new THREE.Vector3(s.pad[0], 0.4, s.pad[1] - 4.2), t: 0 }); }
-    ui.toast(`${words[lang].ok}, ${s[lang].sign}, ${S.done.size} of 7`); sound.notes([523, 659, 784]);
-    if (S.done.size === 7) finish();
+    ui.toast(`${words[lang].ok}, ${s[lang].sign}, ${S.done.size} of ${stops.length}`); sound.notes([523, 659, 784]);
+    if (S.done.size === stops.length) finish();
   }
   function finish() {
     const t = game.trip, slowest = t.spans.reduce((a, b) => (b.to - b.from > a.to - a.from ? b : a)), sign = (id) => stops.find((s) => s.id === id)[lang].sign;

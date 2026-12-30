@@ -120,6 +120,24 @@ export function buildWorld(scene, world) {
     for (const s of [-1, 1]) prop([[new THREE.CylinderGeometry(0.35, 0.35, 0.6, 10), COL.apricot]], new C.Cylinder(0.35, 0.35, 0.6, 8), 0.5, x + s * 1.6, 0.31, z + 0.4);
   }
 
+  // gym: a giant barbell on the roof, and weights to knock over
+  const lying = (r, h, n = 16) => new THREE.CylinderGeometry(r, r, h, n).rotateZ(Math.PI / 2);
+  t = house(...SITES.gym, 4.8, { stripe: COL.apricot, base: COL.stone, n: 3 }); board(S.gym, -38, 3.9, -2.3, 7, COL.basalt);
+  put(lying(0.16, 9, 8), COL.white, -38, t + 1.75, -4.9); for (const s of [-1, 1]) for (const [d, r, c] of [[3, 1.4, COL.red], [3.6, 1.1, COL.apricot], [4.1, 0.75, COL.cobalt]]) put(lying(r, 0.45), c, -38 + s * d, t + 1.75, -4.9);
+  for (const [x, z] of [[-44.5, 1], [-45.5, 4], [-43, 6.6]]) prop([[lying(0.12, 1.5, 8), COL.white], [lying(0.45, 0.35), COL.red, -0.6], [lying(0.45, 0.35), COL.red, 0.6]], new C.Box(new C.Vec3(0.78, 0.42, 0.42)), 1.4, x, 0.44, z);
+
+  // law office: columns, a pediment and a pair of scales
+  t = house(...SITES.law, 4.8, { stripe: COL.rose, base: COL.white, n: 3 }); board(S.law, 38, 3.9, -1.7, 7);
+  for (const s of [-1, 1]) for (const d of [4.6, 5.3]) { cyl(COL.stone, 38 + s * d, 2.3, -2.2, 0.24, 0.28, 4.6, 10); }
+  { const s = new THREE.Shape([[-6, 0], [6, 0], [0, 2]].map((p) => new THREE.Vector2(...p))); put(new THREE.ExtrudeGeometry(s, { depth: 1.2, bevelEnabled: false }), COL.red, 38, t + 0.35, -3.9); }
+  cyl(COL.apricot, 38, t + 3.4, -4.9, 0.1, 0.14, 3.6, 8); put(lying(0.09, 4.4, 8), COL.apricot, 38, t + 4.9, -4.9); for (const s of [-1, 1]) { cyl(COL.basalt, 38 + s * 2.1, t + 4.35, -4.9, 0.03, 0.03, 1.1, 5); cyl(COL.apricot, 38 + s * 2.1, t + 3.75, -4.9, 0.8, 0.35, 0.3, 14); }
+  for (const [x, z] of [[44.5, 1], [45.5, 4.4]]) for (let i = 0; i < 3; i++) prop([[new THREE.BoxGeometry(1.3, 0.34, 0.95), [COL.red, COL.cobalt, COL.leaf2][i]], [new THREE.BoxGeometry(1.2, 0.22, 0.97), COL.white, 0.08]], new C.Box(new C.Vec3(0.65, 0.17, 0.48)), 0.6, x, 0.18 + i * 0.35, z, i * 0.25);
+
+  // English school: an open book on the roof, and letter blocks
+  t = house(...SITES.lms, 4.8, { stripe: COL.apricot, base: COL.white, n: 3 }); board(S.lms, 0, 3.9, 43.2, 7, COL.cobalt);
+  for (const s of [-1, 1]) { put(new THREE.BoxGeometry(3.6, 0.2, 2.9), COL.red, s * 1.7, t + 1.05, 40.4, 0, 0.35, s * 0.28); put(new THREE.BoxGeometry(3.3, 0.24, 2.6), COL.white, s * 1.66, t + 1.25, 40.45, 0, 0.35, s * 0.28); }
+  [[7.4, 43.6, COL.red], [9, 42.6, COL.cobalt], [8.9, 44.2, COL.apricot]].forEach(([x, z, c]) => prop([[new THREE.BoxGeometry(1.1, 1.1, 1.1), c], [new THREE.BoxGeometry(0.75, 0.75, 1.14), COL.white]], new C.Box(new C.Vec3(0.55, 0.55, 0.55)), 0.9, x, 0.56, z));
+
   // souq: five striped stalls
   [[COL.red, 30], [COL.cobalt, 34.6], [COL.rose, 39.2], [COL.leaf, 43.8], [COL.apricot, 48.4]].forEach(([c, x]) => {
     for (const a of [-1.7, 1.7]) for (const b of [-1.2, 1.2]) cyl(COL.wood, x + a, 1.4, 18 + b, 0.1, 0.1, 2.8, 6);

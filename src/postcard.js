@@ -19,7 +19,7 @@ export async function drawPostcard(cv, trip, { cat }) {
   g.textAlign = 'center'; g.font = `27px ${DISP}`; g.fillText('Damascus', 0, -14); g.font = `23px ${DISP}`; g.fillText(now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Damascus' }), 0, 16); g.fillText(now.toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'Asia/Damascus' }), 0, 44);
   g.lineWidth = 4; for (let i = 0; i < 5; i++) { g.beginPath(); for (let k = 0; k <= 60; k++) g.lineTo(96 + k * 2.6, -44 + i * 22 + Math.sin(k / 4.8) * 7); g.stroke(); } g.restore();
   g.font = `400 30px ${BODY}`; g.fillText('Request delivered in', x, 440); g.font = `190px ${DISP}`; g.fillStyle = P.crimson; g.fillText(clock(trip.time), x - 6, 600); g.fillStyle = P.ink;
-  g.font = `400 28px ${BODY}`; const lines = [`Seven parcels${cat ? ', one cat' : ''}`, `First stop ${trip.first}`, `Longest leg ${trip.longest}`];
+  g.font = `400 28px ${BODY}`; const lines = [`Ten parcels${cat ? ', one cat' : ''}`, `First stop ${trip.first}`, `Longest leg ${trip.longest}`];
   lines.forEach((l, i) => { const y = 690 + i * 62; g.fillText(l, x, y); g.fillRect(x, y + 18, W - M - x, 2); });
   g.font = `44px ${DISP}`; g.fillText('Jaafar Rezk', x, 916); g.font = `400 24px ${BODY}`; g.fillText('jaafarrezk.github.io', x, 952);
 }
